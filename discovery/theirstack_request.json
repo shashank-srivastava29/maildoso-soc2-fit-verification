@@ -1,0 +1,30 @@
+{
+ "endpoint": "POST https://api.theirstack.com/v1/jobs/search",
+ "pages": [
+  0,
+  1,
+  2,
+  3
+ ],
+ "body": {
+  "page": 0,
+  "limit": 20,
+  "posted_at_max_age_days": 90,
+  "job_description_pattern_or": [
+   "security questionnaire"
+  ],
+  "company_country_code_or": [
+   "US"
+  ],
+  "min_employee_count": 50,
+  "max_employee_count": 500,
+  "order_by": [
+   {
+    "desc": true,
+    "field": "date_posted"
+   }
+  ]
+ },
+ "result": "80 job posts -> 55 unique companies (12 Dec 2026)",
+ "total_market_at_run": "1,416 job posts at 694 companies in the last 90 days"
+}

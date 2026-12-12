@@ -1,0 +1,19 @@
+{
+ "started": "2026-12-12T16:52:14",
+ "http_fetches": 0,
+ "cache_hits": 285,
+ "jina_calls": 0,
+ "serper_queries": 0,
+ "linkedin_fetches": 0,
+ "finished": "2026-12-12T16:53:35",
+ "seconds": 81.2,
+ "companies": 35,
+ "passed": 19,
+ "review": 8,
+ "failed": 8,
+ "flags": [
+  "--linkedin",
+  "--render",
+  "--search"
+ ]
+}
