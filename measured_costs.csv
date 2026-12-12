@@ -10,3 +10,4 @@ Exclusion checks,Web search + saved job posts,1,search,0.00,free,ServiceChannel 
 Contacts (top 5),Serper,10,queries,0.00,$1.00 per 1000 queries,All 5 found
 Work emails (top 5),Prospeo enrich-person (verified only),5,lookups,0.00,$49 for 2000 credits (~$0.025 per found email),1 found; charged only when found
 Email verification,Hunter email-verifier,1,verification,0.00,0.5 credit,Deliverable
+Work emails (4 Prospeo misses),Hunter email-finder,4,searches,0.00,free tier,3 verified deliverable; 1 catch-all domain left blank

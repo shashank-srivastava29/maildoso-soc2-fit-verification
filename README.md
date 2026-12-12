@@ -9,7 +9,7 @@ It takes a list of companies and checks, from each company's own public pages, w
 
 Every row ends with a verdict: `PASS`, `REVIEW` (a person must look) or `FAIL`, and the reason.
 
-Built with Claude Code. Python standard library only; no LLM calls in this stage, so the same inputs give the same outputs.
+Python standard library only; no LLM calls in this stage, so the same inputs give the same outputs.
 
 ## Run it
 
