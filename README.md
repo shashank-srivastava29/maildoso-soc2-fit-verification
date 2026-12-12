@@ -4,7 +4,7 @@ The re-runnable stage of my Maildoso case-study workflow: **qualification / fit 
 It takes a list of companies and checks, from each company's own public pages, whether it meets the case's baseline:
 
 1. a public statement by the company that it **has a SOC 2 Type II report** (URL, excerpt, date checked),
-2. **US headquarters** and **50-500 employees** (from the company's public LinkedIn page),
+2. **US headquarters** and **50 to 500 employees** (from the company's public LinkedIn page),
 3. which **trust-center platform** it uses, if any (SafeBase, Vanta, Drata, Conveyor, Whistic, Secureframe ...), because several of those platforms also sell security-questionnaire automation.
 
 Every row ends with a verdict: `PASS`, `REVIEW` (a person must look) or `FAIL`, and the reason.
@@ -24,6 +24,8 @@ python3 verify_fit.py data/input_b2b_saas_35.csv output/qualified.csv --render -
 | `--search` | One Google query per company that is still not found: `site:<domain> "SOC 2 Type II"` via Serper. Needs `SERPER_API_KEY` | 1 Serper credit per query |
 | `--linkedin` | HQ and size from the public LinkedIn company page, logged out, 12 s apart. Only for companies that already passed the SOC 2 check | Free, slow |
 
+Without `--search`, 6 of the 19 passes in the committed output (Topsort, Nooks, Optibus, Liberate, Smartcat, Ivo) show FAIL. Their statement sits on a page the 8 standard paths don't reach, or on a different domain from the one listed (liberateinc.com redirects to liberate.ai). The committed output used `--search`. A next fix is to also try the standard paths on the domain the homepage redirects to.
+
 Every fetch is cached in `./cache`, so a re-run costs nothing and gives the same result. Delete `./cache` to re-check live.
 Each run also writes `<output>.run.json`: page fetches, renders, search queries, LinkedIn reads and seconds. That file is where the measured costs come from.
 
@@ -39,20 +41,20 @@ Discovery came from job posts that mention "security questionnaire" (TheirStack 
 Result of the run on 12 Dec 2026: **19 PASS, 8 REVIEW, 8 FAIL** (35 companies, 81 s from cache).
 
 ## Quality checks built in
-- **Strict wording.** Only "SOC 2 Type II / Type 2" counts, in either order ("2026 Type II SOC 2 Report"). A bare "SOC 2" badge does not count.
-- **Not finished yet.** "Underway", "in progress", "pursuing" and similar wording next to the claim sends the row to REVIEW.
-- **Controls, not a report.** "SOC 2 Type II controls" sends the row to REVIEW (the case asks for a report).
-- **Whose claim.** On articles (news, press, blog) the claim must name the company or use "we/our", or the row goes to REVIEW. This caught a blog post about a different company's audit.
-- **Stale claims.** On articles, if the year nearest the claim is two or more years old, the row goes to REVIEW. ISO version years ("27001:2022") and "since 2013" are ignored.
-- **Own domain.** The statement must sit on the company's domain, a subdomain, or the same brand reached by redirect (thatch.ai to trust.thatch.com).
-- **Size rule.** The company's declared LinkedIn size band decides; the LinkedIn member count is the cross-check. If they fall on opposite sides of 50 or 500, the row goes to REVIEW.
-- **Trust platform.** Detected from page markers and from the DNS record of `trust.` / `security.` subdomains (e.g. a CNAME to `*.portals.safebase.io`).
+- Only "SOC 2 Type II" or "Type 2" counts, in either word order ("2026 Type II SOC 2 Report" passes). A bare "SOC 2" badge fails.
+- "Underway", "in progress", "pursuing" or similar wording next to the claim sends the row to REVIEW.
+- "SOC 2 Type II controls" with no mention of a report also goes to REVIEW, because the case asks for a report.
+- On news, press and blog pages the claim has to name the company or say "we" or "our", or the row goes to REVIEW. This caught a blog post about a different company's audit.
+- On those same pages, if the year nearest the claim is two or more years old, the row goes to REVIEW. ISO version years ("27001:2022") and "since 2013" are ignored.
+- The statement has to sit on the company's domain, a subdomain, or the same brand reached by redirect (thatch.ai to trust.thatch.com).
+- Size is the band the company declares on LinkedIn, checked against its LinkedIn member count. If the two fall on opposite sides of 50 or 500, the row goes to REVIEW.
+- The trust platform is read from page markers and from the DNS record of the `trust.` and `security.` subdomains (for example a CNAME to `*.portals.safebase.io`).
 
 ## Manual steps (by design)
-1. **B2B SaaS check** before this stage (homepage read; reasons recorded).
-2. **Read every PASS excerpt** and decide every REVIEW row. On this run that review agreed with the automatic flags on all 35 rows.
-3. **Ownership check**: a subsidiary of a large group is excluded (ServiceChannel, part of Fortive since 2021) because its security program and buying sit with the parent. Not automated.
-4. **HQ conflicts** between sources are resolved by hand and written down (e.g. LinkedIn says New York, YC says London).
+1. Before this stage, check each company is B2B SaaS from its homepage, and record the reason for every exclusion.
+2. Read every PASS excerpt and decide every REVIEW row. On this run, that review agreed with the automatic flags on all 35 rows.
+3. Exclude subsidiaries of large groups by hand, since their security program and buying sit with the parent (ServiceChannel, part of Fortive since 2021).
+4. Resolve HQ conflicts between sources by hand and write them down (Model ML: LinkedIn says New York, YC says London).
 
 ## Limitations
 - A statement that exists only as an image, a PDF behind a form, or a page the reader cannot render is missed (false FAIL). `--search` reduces this; it does not remove it.
