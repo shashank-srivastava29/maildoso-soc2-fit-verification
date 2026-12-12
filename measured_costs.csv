@@ -1,6 +1,6 @@
 step,tool,units,unit,cash_usd_on_free_tier,list_price_if_paid,notes
 Discovery: market size probe,TheirStack jobs API,1,record,0.00,$19/month for 1500 credits (theirstack.com pricing page),Returned 1416 job posts at 694 US companies (50-500 staff) in 90 days
-Discovery: pull,TheirStack jobs API,80,job records,0.00,see above (~$0.013/record),80 job posts -> 55 unique companies; 30-40 would have been enough
+Discovery: pull,TheirStack jobs API,80,job records,0.00,see above (~$0.013/record),80 job posts -> 55 unique companies
 B2B SaaS check,Manual (homepage title + description),55,companies,0.00,labour only,About 1 minute a company; 20 excluded
 SOC 2 check: plain pages,verify_fit.py,557,page fetches,0.00,free,Three runs of the 55 combined; 458 s for the first pass
 SOC 2 check: JavaScript trust centers,r.jina.ai reader (keyless),20,renders,0.00,free (rate-limited),
